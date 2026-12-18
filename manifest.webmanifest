@@ -1,0 +1,27 @@
+{
+  "name": "松果自习室",
+  "short_name": "松果自习室",
+  "lang": "zh-CN",
+  "description": "和橘猫松果安排七个晚上的学习和休息。按截止时间排任务，重做错题，点亮窗边的四盏星灯。免费游玩，手机电脑都可打开。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffedbf",
+  "theme_color": "#ffedbf",
+  "categories": [
+    "games",
+    "education"
+  ],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
