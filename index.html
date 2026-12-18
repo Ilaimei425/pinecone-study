@@ -272,6 +272,8 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
 #dialogTitle{font-size:24px;min-height:34px;margin-right:43px;overflow-wrap:anywhere}
 #dialogBody>p,.rule{font-size:15px;line-height:1.6}
 .rule{display:flex;gap:12px;align-items:center;--icon:38px}
+.packLink{display:block;padding:10px 12px;min-height:44px;border:1.5px solid #b9773c;border-radius:9px;background:#fff0cc;color:#70401f;text-align:center;text-decoration:none;font-size:14px;font-weight:800}
+.packLink:focus-visible{outline:3px solid #127099;outline-offset:2px}
 .hintHelp{color:#774526}
 @keyframes rise{0%{opacity:0;transform:translateY(35%)}30%{opacity:1;transform:translateY(-25%)}100%{opacity:0;transform:translateY(-120%)}}
 @keyframes nudge{25%{transform:translateX(-3px)}65%{transform:translateX(4px)}}
@@ -662,9 +664,9 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   .floatMark{display:none!important}
 }
 </style>
-  <meta name="description" content="和橘猫松果安排七个晚上的学习和休息。按截止时间排任务，重做错题，点亮窗边的四盏星灯。免费游玩，手机电脑都可打开。">
-  <meta property="og:title" content="松果自习室 · 免费七日习惯小游戏">
-  <meta property="og:description" content="和橘猫松果安排七个晚上的学习和休息。按截止时间排任务，重做错题，点亮窗边的四盏星灯。免费游玩，手机电脑都可打开。">
+  <meta name="description" content="面向小升初过渡期学生的七日学习习惯模拟。和橘猫松果练习安排任务、整理书包、专注学习、回看错题和规律休息。游戏免费，手机电脑均可离线游玩。">
+  <meta property="og:title" content="松果自习室 · 小升初过渡期习惯练习">
+  <meta property="og:description" content="面向小升初过渡期学生的七日学习习惯模拟。和橘猫松果练习安排任务、整理书包、专注学习、回看错题和规律休息。游戏免费，手机电脑均可离线游玩。">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ilaimei425.github.io/pinecone-study/">
   <meta property="og:image" content="https://ilaimei425.github.io/pinecone-study/cover.png">
@@ -676,7 +678,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   <link rel="icon" href="./icon-192.png" type="image/png">
   <link rel="apple-touch-icon" href="./icon-192.png">
   <link rel="manifest" href="./manifest.webmanifest">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "松果自习室", "alternateName": "Pinecone Study", "inLanguage": ["zh-CN", "en"], "gamePlatform": "Web browser", "playMode": "SinglePlayer", "url": "https://ilaimei425.github.io/pinecone-study/", "image": "https://ilaimei425.github.io/pinecone-study/cover.png", "description": "和橘猫松果安排七个晚上的学习和休息。按截止时间排任务，重做错题，点亮窗边的四盏星灯。免费游玩，手机电脑都可打开。", "isAccessibleForFree": true, "genre": ["教育游戏", "生活模拟"]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "松果自习室", "alternateName": "Pinecone Study", "inLanguage": ["zh-CN", "en"], "gamePlatform": "Web browser", "playMode": "SinglePlayer", "url": "https://ilaimei425.github.io/pinecone-study/", "image": "https://ilaimei425.github.io/pinecone-study/cover.png", "description": "面向小升初过渡期学生的七日学习习惯模拟。和橘猫松果练习安排任务、整理书包、专注学习、回看错题和规律休息。游戏免费，手机电脑均可离线游玩。", "isAccessibleForFree": true, "genre": ["教育游戏", "生活模拟"]}</script>
 </head>
 <body>
   <div id="grove" aria-hidden="true"></div>
@@ -1608,7 +1610,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
 window.STUDY_WORDS = {
   "zh-CN": {
     "title": "松果自习室",
-    "subtitle": "按顺序点任务贴纸，先看看哪项最急。周日睡前，一起点亮四盏星灯吧！",
+    "subtitle": "升入初中前，和松果练习排任务、准备书包和按时休息。七天点亮四盏星灯吧！",
     "firstHelp": "先做哪一项？",
     "firstCue": "数学作业要在 18:00 前交，先点它排进第一格吧！",
     "nextCue": "数学作业排在 17:00 啦！接着选一项放进 19:00。",
@@ -1646,8 +1648,8 @@ window.STUDY_WORDS = {
     "choose": "按先后点选 {n} 项",
     "order": "依次点选，排进时间表",
     "remove": "移除{task}",
-    "weekGoal": "和松果一起，七天点亮四盏习惯星灯。",
-    "hello": "今天有 {n} 个空档。留意截止时间，也给错题和专注留点时间吧。",
+    "weekGoal": "用七天练习小升初适应要用到的学习习惯。",
+    "hello": "今晚有 {n} 个空档。先看截止时间，再给专注、错题和休息留位置。",
     "tired": "昨晚睡晚了，今天少一格。今晚准点睡，明天就能补回来。",
     "placed": "还剩 {n} 格。点已放好的贴纸可以取回，调整顺序。",
     "ready": "计划排好了！按时做完任务、交上作业，就能点亮今天的计划灯。",
@@ -1689,15 +1691,16 @@ window.STUDY_WORDS = {
     "habit2": "错题回看",
     "habit3": "持续专注",
     "habitTitle": "本周习惯",
-    "detail0": "每天 21:00 熄灯，早上 07:00 起床。要是晚睡，第二天会少一个空档。",
-    "detail1": "把作业排进能按时交的时段，再按顺序完成排满的计划，获得一枚计划印章。",
-    "detail2": "先独立改对，隔天再把这道题做对一次。回看成功才会点亮一格。",
-    "detail3": "每天 19:00 专注阅读，先收起干扰，再依次找页码。每次顺利完成，多练 5 分钟。",
+    "detail0": "21:00/07:00 是游戏里的示例。现实作息按家庭约定调整，偶尔没做到也没关系。晚睡会让次日少一格。",
+    "detail1": "按截止时间排好作业，再依次完成计划。遇到变化，可以重新安排，不必硬撑。",
+    "detail2": "先独立订正，隔天遮住答案再试一次。说清错因，比只抄正确答案更有用。",
+    "detail3": "先收起干扰，再按顺序找页码。游戏时间是模拟练习，现实中从 10 分钟开始也可以。",
     "diary": "成长手账",
     "clues": "点一个习惯查看规则",
     "helpTitle": "七天，四盏星灯",
-    "intro": "点选贴纸安排今晚，按顺序完成。周日睡前，四项习惯都达标就能看见流星雨。",
-    "tip": "点小猫听提示，点书桌上的本子回看记录。游戏里的一天只需要几十秒。",
+    "familyPack": "家长版 · 小升初四周习惯练习包 ¥9.9",
+    "intro": "把升入初中常用的学习习惯放进一周里模拟练习。点选贴纸安排今晚，周日看看哪些方法适合自己。",
+    "tip": "点小猫听提示，点书桌上的本子回看记录。游戏时钟只是模拟，现实作息按家庭和学校安排调整。",
     "go": "知道啦",
     "dayEnd": "准备睡觉",
     "extraTitle": "再做一项",
@@ -1954,6 +1957,7 @@ window.STUDY_WORDS = {
     "diary": "My journal",
     "clues": "Tap a habit for its rule",
     "helpTitle": "Seven days, four stars",
+    "familyPack": "Family guide · Four-week habits pack ¥9.9",
     "intro": "Pick tasks in order. Fill all four habit bars by Sunday night to see a meteor shower.",
     "tip": "Tap the cat for a tip or the open book for your notes. A day takes under a minute.",
     "go": "Got it",
@@ -2755,8 +2759,9 @@ window.STUDY_WORDS = {
       body='<p>'+t('clearInfo')+'</p><div class="choiceList">'+ui('close',t('cancel'),'primary')+ui('again',t('restart'),'secondary')+'</div>';
     }else if(mode==='guide'){
       title=t('helpTitle');
+      const familyPack=location.protocol==='https:'?'<a class="packLink" href="https://ilaimei425.github.io/pinecone-study/parents.html" target="_blank" rel="noopener noreferrer">'+t('familyPack')+'</a>':'';
       body='<p>'+t('intro')+'</p>'+icons.map((ic,i)=>'<div class="rule">'+chip(ic)+'<span><b>'+t('habit'+i)+' · '+t('goalRule',{n:s.goals[i]})+'</b><br>'+t('detail'+i)+'</span></div>').join('')+
-        '<p class="hintHelp">'+t('tip')+'</p>'+done;
+        '<p class="hintHelp">'+t('tip')+'</p>'+familyPack+done;
     }else if(mode==='diary'){
       title=t('diary');
       body='<div class="journal">'+journal(s)+'</div>'+done;
