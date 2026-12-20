@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN" data-ga-flow="off" data-ga-turn="day" data-ga-state="ready">
+<html lang="zh-CN" data-ga-flow="off" data-ga-turn="turn" data-ga-state="ready" data-ga-loss-event="event">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -77,7 +77,8 @@ button:active:not(:disabled,.graphic),a:active{transform:translateY(2px)}
 h1{
   display:flex;align-items:center;gap:8px;white-space:nowrap;
   font:normal clamp(29px,3.1vw,42px)/1.15 var(--px);
-  color:#fff1ba;letter-spacing:1px;
+  color:#fff1ba;letter-spacing:1px;background:#502d24;border:3px solid #502d24;
+  border-radius:9px;padding:4px 10px 6px;
   text-shadow:-3px -3px #582a20,0 -3px #582a20,3px -3px #582a20,3px 0 #582a20,
     -3px 0 #582a20,0 3px #582a20,3px 3px #582a20,-3px 3px #582a20,0 6px #743621,
     -2px 5px #743621,3px 5px #743621,0 8px #573c202b;
@@ -132,7 +133,7 @@ h1 .sprite{filter:drop-shadow(0 3px 0 #6c3b2270);transform:rotate(-7deg)}
   --icon:30px;
 }
 .timePlate b{font:normal 24px/1 var(--px);padding-bottom:2px}
-.timePlate small{padding-left:10px;font-size:15px;font-weight:700;border-left:2px solid #deb37d}
+.timePlate small{padding-left:10px;font-size:16px;font-weight:700;border-left:2px solid #deb37d}
 .graphic{position:absolute;border:0;background:none;min-width:44px;min-height:44px}
 .cat-hit{left:10%;top:56%;width:18%;height:30%}
 .book-hit{left:36%;top:72%;width:31%;height:20%}
@@ -153,7 +154,7 @@ h1 .sprite{filter:drop-shadow(0 3px 0 #6c3b2270);transform:rotate(-7deg)}
 }
 .portrait img{width:64px;image-rendering:pixelated;transform:translateY(1px)}
 .message{min-width:0}
-#speaker{display:inline-block;font-weight:900;font-size:15px;color:#92391a;letter-spacing:1.5px;margin-bottom:2px}
+#speaker{display:inline-block;font-weight:900;font-size:16px;color:#92391a;letter-spacing:1.5px;margin-bottom:2px}
 #hint{font-size:clamp(15px,1.32vw,18px);font-weight:650;line-height:1.55;overflow-wrap:anywhere}
 .binder{
   grid-area:plan;padding:7px;display:grid;min-width:0;
@@ -178,7 +179,7 @@ h1 .sprite{filter:drop-shadow(0 3px 0 #6c3b2270);transform:rotate(-7deg)}
 h2{font:bold 26px/1.25 var(--font);letter-spacing:1px}
 h3{font-size:18px;font-weight:800}
 .metric{
-  margin-left:auto;font:700 14px/1.35 var(--font);color:#84502c;background:#f7dba8;
+  margin-left:auto;font:700 16px/1.35 var(--font);color:#84502c;background:#f7dba8;
   border-radius:7px;box-shadow:inset 0 2px 0 #dab078;padding:5px 10px;white-space:nowrap
 }
 .taskList{display:flex;flex-direction:column;gap:9px;flex:1}
@@ -195,8 +196,10 @@ h3{font-size:18px;font-weight:800}
 .task-focus{--stroke:#47776b;--fill:#d8eed3;--shade:#abd5b0;--detail:#265b49}
 .task-note{--stroke:#696597;--fill:#e4e0f5;--shade:#c4b9e0;--detail:#583f80}
 .task-play{--stroke:#a66f24;--fill:#ffebad;--shade:#f7c964;--detail:#89511d}
+.taskCopy{display:flex;flex:1;min-width:0;flex-direction:column;align-items:flex-start;line-height:1.15}
 .taskName{font-size:17px;font-weight:760;white-space:nowrap}
-.task small{font-weight:650;margin-left:auto;font-size:14px;color:var(--detail);white-space:nowrap}
+.task small{font-weight:650;margin:0;font-size:16px;color:var(--detail);white-space:normal;text-align:left}
+.task .actionPreview{font-size:16px;line-height:1.2}
 .taskButton{
   margin-left:1px;border:2px solid var(--stroke);border-radius:6px;height:25px;width:25px;flex-shrink:0;
   color:var(--stroke);display:grid;place-items:center;background:#fff9ddbf;font:normal 21px/1 var(--px)
@@ -209,12 +212,12 @@ h3{font-size:18px;font-weight:800}
 .picked{box-shadow:inset 0 2px 0 #92593330;filter:saturate(.79)}
 .notpicked{filter:saturate(.45);opacity:.74}
 .lineTitle{--icon:26px;margin-top:3px;gap:5px}
-.lineTitle small,.miniLink{font-size:14px;font-weight:650;color:#86552e;margin-left:auto}
+.lineTitle small,.miniLink{font-size:16px;font-weight:650;color:#86552e;margin-left:auto}
 .miniLink{text-decoration:underline;text-underline-offset:3px;min-height:44px;margin-top:-9px;margin-bottom:-9px;min-width:44px;text-align:center}
 .schedule{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .slot{
   min-width:0;position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1px;
-  font-size:13px;font-weight:700;min-height:88px;text-align:center;--icon:31px;
+  font-size:16px;font-weight:700;min-height:88px;text-align:center;--icon:31px;
   color:#734323;--stroke:#b67946;--shade:#f5c37d;--fill:#ffebba;padding:4px 2px 5px;
 }
 .slotTime{font:normal 20px/1.15 var(--px)}
@@ -225,13 +228,13 @@ h3{font-size:18px;font-weight:800}
   background:#efd19a;clip-path:polygon(5% 16%,42% 16%,50% 29%,58% 16%,95% 16%,95% 88%,58% 88%,50% 98%,42% 88%,5% 88%);
 }
 .slot.miss{background:#ffcf9e;--stroke:#bf512f}
-.xmark{position:absolute;top:1px;right:5px;font-size:17px;line-height:1;color:#a15129}
+.xmark{position:absolute;top:1px;right:5px;font-size:18px;line-height:1;color:#6b3827}
 .primary{
   text-decoration:none;min-height:54px;border-radius:11px;position:relative;
   font:800 20px/1.3 var(--font);letter-spacing:1.6px;display:flex;align-items:center;
   justify-content:center;text-align:center;width:100%;gap:12px;padding:5px 10px 7px;
-  color:#fffbe3;background:#519449;border:3px solid #3b4b24;
-  box-shadow:inset 0 3px #9ec960,inset 0 -5px #347448,0 3px #5b3d22;
+  color:#fffbe3;background:#3c773d;border:3px solid #2f4728;
+  box-shadow:inset 0 3px #8caf58,inset 0 -5px #2b5c38,0 3px #5b3d22;
   text-shadow:0 2px #286032;
 }
 .arrow{display:inline-block;width:14px;height:17px;background:#fff5bf;
@@ -325,7 +328,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
 .primary.compact{flex:1;min-height:49px;font-size:18px}
 .warnText{color:#9e331c}
 .noisy{--stroke:#a95332;--fill:#ffd3a2;--shade:#ee9d59;gap:12px}
-.noisy span{display:grid;place-items:center;border-radius:50%;background:#b9522c;color:white;width:21px;height:21px;line-height:1}
+.noisy .actionLabel>span{display:grid;place-items:center;border-radius:50%;background:#b9522c;color:white;width:21px;height:21px;line-height:1}
 .quiet{--stroke:#638e52;--fill:#e4f1be;--shade:#b7d68b;color:#3a652c}
 .quiet i{filter:grayscale(.8)}
 .find{display:flex;justify-content:space-between;align-items:center;font-size:15px;text-align:left}
@@ -368,7 +371,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
 .extraText{display:flex;align-items:center;gap:5px;justify-content:space-between;width:100%;text-align:left}
 .extraText small{font-size:13px;color:#99401f}
 .extraChoice{min-height:47px;--icon:28px;font-size:15px;flex:1;gap:5px;--fill:#ffe5b5;--shade:#f3c384}
-.extraChoice span{font-weight:900;color:#aa5a24}
+.extraChoice .actionLabel>span{font-weight:900;color:#aa5a24}
 .sleepBtn{background:#6864a8;border-color:#483663;box-shadow:inset 0 3px #9996d8,inset 0 -4px #514d91,0 3px #492742;text-shadow:0 2px #493577}
 .nextDay{color:#7c4730}
 .resultStars{display:flex;gap:8px;justify-content:center;--icon:52px}
@@ -392,19 +395,38 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
 .pledge{image-rendering:pixelated;width:100%;display:block}
 :lang(en) h1{font-size:clamp(25px,2.3vw,35px);letter-spacing:0}
 :lang(en) .task{gap:6px}
-:lang(en) .taskName{font-size:15px}
-:lang(en) .task small{font-size:12px}
+:lang(en) .taskName{font-size:16px}
+:lang(en) .task small{font-size:16px}
 :lang(en) .taskButton{height:23px;width:23px}
 :lang(en) h2{font-size:23px;letter-spacing:0}
 :lang(en) .primary{letter-spacing:0}
 :lang(en) .labelRow b{font-size:16px}
-:lang(en) .slot{font-size:12px}
+:lang(en) .slot{font-size:16px}
 :lang(en) .crumb span{font-size:13px}
 :lang(en) .reportRow{font-size:14px}
-:lang(en) .metric{font-size:13px}
+:lang(en) .metric{font-size:16px}
 :lang(en) .extraText{flex-wrap:wrap}
-:lang(en) .instruction{font-size:14px}
+:lang(en) .instruction{font-size:16px}
 :lang(en) #hint{line-height:1.35;font-size:16px}
+
+.actionLabel{display:inline-flex;align-items:center;justify-content:center;gap:inherit;min-width:0}
+.actionPreview{display:block;font:600 12px/1.25 var(--font);letter-spacing:0;text-align:center;white-space:normal;color:#6d4b32}
+.primary{flex-direction:column;gap:1px}
+.primary .actionLabel{width:100%;gap:10px}
+.primary .actionPreview{font-size:16px;color:#efffc8;text-shadow:0 1px #28562f}
+.textLink{flex-direction:column;gap:0}
+.textLink .actionLabel{gap:4px}
+.supply{flex-direction:column}
+.supply .actionLabel{flex-direction:column;gap:2px}
+.number{flex-direction:column;gap:1px}
+.number .actionLabel{font:inherit}
+.number .actionPreview{font-size:11px}
+.page{grid-template-rows:auto auto;line-height:1.15;min-width:0;padding-inline:4px}
+.page .actionLabel{font:inherit}
+.page .actionPreview{font-size:14px;line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+.noisy,.extraChoice{flex-wrap:wrap}
+.noisy .actionLabel,.extraChoice .actionLabel{width:100%}
+.noisy .actionPreview,.extraChoice .actionPreview{width:100%;font-size:11px}
 :lang(en) #speaker{letter-spacing:0}
 </style>
   <style>
@@ -416,7 +438,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   .task{gap:6px;--icon:34px;min-height:48px}
   .taskList{gap:7px}
   .taskName{font-size:16px}
-  .task small{font-size:13px}
+  .task small{font-size:16px}
   .taskButton{width:23px;height:23px}
   .slot{min-height:75px;--icon:26px}
   .paper,.paper[data-mode]:not([data-mode=arrange]){padding:17px 12px 12px;gap:8px}
@@ -437,6 +459,11 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   .extraChoice{min-height:44px}
   .extraText{flex-wrap:wrap}
   .nextTask{--icon:45px}
+}
+@media (min-width:1600px){
+  #week li{font-size:18px}
+  .timePlate small,#speaker,.metric,.taskName,.task small,.lineTitle small,.miniLink,.slot,.labelRow b{font-size:18px}
+  .task .actionPreview,.primary .actionPreview{font-size:18px}
 }
 @media (min-width:921px) and (max-width:1050px){
   #board{grid-template-columns:minmax(0,1.5fr) minmax(359px,1fr)}
@@ -470,12 +497,12 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   .scene{border-radius:7px}
   .timePlate{min-height:30px;top:6px;left:6px;padding:2px 7px 3px 5px;gap:4px;--icon:19px;border-radius:7px}
   .timePlate b{font-size:17px}
-  .timePlate small{font-size:12px;padding-left:5px}
+  .timePlate small{font-size:16px;padding-left:5px}
   .speech{gap:8px;min-height:57px;padding:5px 10px}
   .portrait{width:44px;height:44px;border-width:1px;align-self:center}
   .portrait img{width:44px}
-  #speaker{font-size:13px;letter-spacing:0;display:inline;margin-right:5px}
-  #hint{font-size:14px;line-height:1.45;display:inline}
+  #speaker{font-size:16px;letter-spacing:0;display:inline;margin-right:5px}
+  #hint{font-size:16px;line-height:1.45;display:inline}
   .message{line-height:1.35}
   .binder{order:2;min-height:375px;margin-top:5px}
   .rings{top:-6px;height:17px}
@@ -485,20 +512,23 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   .paperHead{min-height:27px;--icon:27px}
   h2{font-size:21px}
   h3{font-size:16px}
-  .metric{font-size:13px;padding:4px 8px}
-  .taskList{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:0}
+  .metric{font-size:16px;padding:4px 8px}
+  .taskList{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:0}
+  .schedule{gap:10px}
+  .extra{gap:10px}
   .task{display:grid;grid-template-columns:auto 1fr;gap:0 6px;min-height:65px;--icon:32px;padding:6px 6px 7px 8px}
   .task .sprite{grid-row:1/3}
-  .taskName{font-size:15px;align-self:end;justify-self:start}
-  .task small{font-size:12px;justify-self:start;align-self:start;margin-left:0}
+  .taskName{font-size:16px;align-self:end;justify-self:start}
+  .taskCopy{padding-right:22px}
+  .task small{font-size:16px;justify-self:start;align-self:start;margin-left:0}
   .taskButton{position:absolute;right:4px;top:4px;width:16px;height:16px;border-width:1px;border-radius:4px;font-size:15px}
   .plus{width:9px;height:9px}
   .plus:before{inset:0 3.5px}
   .plus:after{inset:3.5px 0}
   .lineTitle{margin:0;--icon:21px;min-height:23px}
-  .lineTitle small,.miniLink{font-size:13px}
+  .lineTitle small,.miniLink{font-size:16px}
   .schedule{gap:6px}
-  .slot{min-height:69px;--icon:23px;line-height:1.15;padding:4px 2px 6px;font-size:13px;border-radius:7px}
+  .slot{min-height:69px;--icon:23px;line-height:1.15;padding:4px 2px 6px;font-size:16px;border-radius:7px}
   .slotTime{font-size:18px}
   .slotBlank{width:19px;height:17px}
   .primary{min-height:48px;font-size:18px;letter-spacing:1px;border-radius:9px}
@@ -508,7 +538,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   .meter>.sprite:first-child{position:absolute;left:7%;top:7px}
   .meterInfo{gap:6px}
   .labelRow{display:grid;grid-template-rows:19px 17px;justify-items:center;justify-content:center;gap:1px}
-  .labelRow b{grid-row:2;font-size:12px;letter-spacing:0}
+  .labelRow b{grid-row:2;font-size:16px;letter-spacing:0}
   .figures{grid-row:1;margin-left:19px;font-size:17px}
   .figures em{font-size:15px}
   .segments{gap:2px;padding:0 3px}
@@ -525,18 +555,18 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   .nextTask{--icon:46px}
   .nextTask,.nextTask span,.nightIntro{font-size:14px}
   .bedRows{gap:5px}
-  .extra{gap:5px}
+  .extra{gap:10px}
   .extraText{font-size:14px;flex-wrap:wrap}
-  .extraChoice{min-height:44px;font-size:14px;--icon:24px;gap:4px}
+  .extraChoice{min-height:44px;font-size:16px;--icon:24px;gap:4px}
   .crumb span{padding:3px;--icon:21px;font-size:14px}
   .mathPaper{padding:7px}
   .equation{margin-top:7px;font-size:28px}
   .equation span{height:39px}
   .instruction,.find{font-size:14px}
-  .keypad,.pages,.shelf{gap:7px}
+  .keypad,.pages,.shelf{gap:10px}
   .number,.quiet,.noisy{min-height:44px}
   .page{min-height:47px}
-  .textLink{min-height:44px;font-size:14px;margin:-4px 0}
+  .textLink{min-height:44px;font-size:16px;margin:0}
   .resultStars{--icon:42px}
   .result>b{font-size:18px}
   .result p{font-size:15px}
@@ -546,13 +576,14 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   .close{width:42px;height:42px;right:8px;top:8px}
   #dialogTitle{font-size:21px}
   :lang(en) .task{gap:1px;--icon:26px;grid-template-columns:27px 1fr;padding-left:5px}
-  :lang(en) .taskName{font-size:13px;white-space:normal;line-height:1.2}
-  :lang(en) .task small{font-size:11px}
+  :lang(en) .taskCopy{padding-right:0}
+  :lang(en) .taskName{font-size:16px;white-space:normal;line-height:1.2}
+  :lang(en) .task small{font-size:16px}
   :lang(en) .taskButton{display:none}
   :lang(en) .picked{background:#e5eabc}
-  :lang(en) .labelRow b{font-size:13px}
-  :lang(en) #hint{font-size:13px}
-  :lang(en) .slot{font-size:12px;overflow-wrap:anywhere}
+  :lang(en) .labelRow b{font-size:16px}
+  :lang(en) #hint{font-size:16px}
+  :lang(en) .slot{font-size:16px;overflow-wrap:anywhere}
   :lang(en) .paperHead h2{font-size:19px}
   :lang(en) h1{font-size:21px;--icon:33px;gap:4px;text-shadow: -2px -2px #5b3023,2px -2px #5b3023,2px 2px #5b3023,-2px 2px #5b3023,0 4px #6c381e}
   :lang(en) .reportRow small{font-size:12px}
@@ -562,19 +593,19 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   #tools{gap:6px}
   h1{font-size:26px;--icon:38px;letter-spacing:0}
   .task{--icon:29px;gap:0 5px}
-  .taskName{font-size:14px}
-  .task small{font-size:12px}
+  .taskName{font-size:16px}
+  .task small{font-size:16px}
   .binder{min-height:0}
   .paper,.paper[data-mode]:not([data-mode=arrange]){padding:12px 9px 10px}
   .paper[data-mode=arrange]{gap:7px}
-  .taskList{gap:7px}
+  .taskList{gap:10px}
   .task{min-height:63px}
-  #hint{font-size:13px}
+  #hint{font-size:16px}
   .speech{min-height:56px;padding:4px 8px}
   #dialogBody{gap:11px}
   .logIcons{--icon:21px}
-  :lang(en) .taskName{font-size:12px}
-  :lang(en) .lineTitle small{font-size:11px}
+  :lang(en) .taskName{font-size:16px}
+  :lang(en) .lineTitle small{font-size:16px}
   :lang(en) h1{font-size:19px}
 }
 @media(max-width:370px){
@@ -582,19 +613,19 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   #tools{gap:3px}
   #game{width:96vw}
   .task{--icon:24px;padding-left:4px;gap:0 3px}
-  .taskName{font-size:13px}
+  .taskName{font-size:16px}
   .taskButton{right:2px;top:2px}
-  .lineTitle small{font-size:12px}
-  .task small{font-size:11px}
-  .labelRow b{font-size:11px}
+  .lineTitle small{font-size:16px}
+  .task small{font-size:16px}
+  .labelRow b{font-size:16px}
   .meter{--icon:18px}
-  .slot{font-size:11px}
+  .slot{font-size:16px}
   .kit{gap:6px}
   .kit>.sprite{--icon:49px}
-  .extraChoice{font-size:13px}
+  .extraChoice{font-size:16px}
   :lang(en) h1{font-size:17px;--icon:26px}
   :lang(en) .task{grid-template-columns:22px 1fr;--icon:22px}
-  :lang(en) .taskName,:lang(en) .task small{font-size:11px;white-space:normal}
+  :lang(en) .taskName,:lang(en) .task small{font-size:16px;white-space:normal}
 }
 @media(max-width:920px) and (max-height:760px){
   .top{margin-bottom:9px;row-gap:8px}
@@ -615,15 +646,17 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   #week{gap:3px}
   #week li{min-width:32px;font-size:12px}
   #board{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"scene plan" "habits plan";gap:8px}
+  .paper[data-mode]:not([data-mode=arrange]){gap:14px}
   .scene{aspect-ratio:352/208}
   .binder{margin:0}
   .meter{padding:5px 1px}
-  .taskName{font-size:13px}
+  .taskName{font-size:16px}
   .task{padding-left:4px;--icon:23px;gap:3px}
   .taskButton{display:none}
-  .task small{font-size:11px}
+  .task small{font-size:16px}
   .portrait{display:none}
   #tools{gap:4px}
+  .primary{min-height:48px}
 }
 @media(max-width:920px) and (orientation:portrait){
   body{padding-block:calc(7px + env(safe-area-inset-top)) calc(9px + env(safe-area-inset-bottom))}
@@ -633,35 +666,342 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   .paper[data-mode=arrange]{gap:6px}
   .meter{padding-block:5px 6px}
   .meterInfo{gap:4px}
-  .scene{aspect-ratio:auto;height:clamp(142px,calc(100svh - 660px),min(54vw,322px))}
+  .scene{aspect-ratio:auto}
   #stage{min-height:0;object-fit:cover;object-position:50% 65%}
   .speech{min-height:54px}
   .task{min-height:60px}
   .timePlate{top:5px;left:5px}
   .taskList{flex:0}
-  #game:not([data-phase=arrange]) .scene{height:clamp(131px,calc(100svh - 722px),min(54vw,322px))}
-  .paper[data-mode]:not([data-mode=arrange]){gap:6px}
+  .paper[data-mode]:not([data-mode=arrange]){gap:7px}
   .activity,.summary,.evening,.result{gap:7px}
   .kit>.sprite{--icon:50px}
   .kit span{width:48px;height:48px;--icon:34px}
   .supply{min-height:57px;--icon:30px;gap:0}
-  .textLink{margin-block:-4px}
+  .textLink{margin-block:0}
   .nightIntro{font-size:14px}
+  .binder,.keypad,.activity,.paper>.row,.taskList,.shelf,.pages{min-width:0}
+  .keypad{grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+  .keypad .number{min-width:0;padding:2px 1px;min-height:46px;font-size:22px;gap:1px}
+  .number .actionPreview{font:600 11px/1.12 var(--font)}
+  .row>.secondary.erase{min-width:72px;flex-direction:column;gap:0;padding:2px 4px;line-height:1.05;min-height:46px}
+  .row>.primary.compact{min-width:0;min-height:46px;font-size:16px;padding:3px 4px}
+  .row>.primary.compact .actionPreview{line-height:1.18}
+  .row .actionPreview{font-size:11px}
+  .activity,.evening,.extra,.summary,.paper[data-mode]:not([data-mode=arrange]){gap:9px}
+  .paper[data-mode=note]:not([data-mode=arrange]){padding-block:10px 7px;gap:8px}
+  .paper[data-mode=note] .activity{gap:8px}
+  .mathPaper{padding:5px 4px;font-size:14px}
+  .equation{margin-top:4px;font-size:25px;gap:7px}
+  .equation span{width:29px;height:35px}
+  .instruction{font-size:14px;line-height:1.32}
+  .crumb .current{white-space:normal;text-align:center;line-height:1.2}
+  .crumb span{gap:3px;min-width:0}
+  .taskList{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .task{padding-block:4px;grid-template-columns:auto minmax(0,1fr)}
+  .task .actionPreview{font-size:16px;line-height:1.18;text-align:left}
+  .taskName{white-space:normal}
+  .paper .primary{letter-spacing:0;padding-block:4px 6px;min-height:48px}
+  .paper .textLink{max-width:100%;min-height:44px}
+  .paper .textLink .actionPreview{text-decoration:none}
+  .supply{min-width:0;padding:3px 2px;line-height:1.22}
+  .supply .actionPreview{font-size:11px}
+  .extraChoice,.noisy{gap:2px;padding:4px 5px}
+  .evening .reportRow{padding:4px 7px;gap:6px;--icon:25px}
+  .evening .reportRow small{margin-top:1px;line-height:1.2}
+  .learned{gap:1px;padding:4px 6px;line-height:1.25}
+  .learned b{font-size:20px}
+  .learned span,.learned p,.extraText small{font-size:13px}
+  .extraText{gap:2px 5px}
+  .top{row-gap:7px;margin-bottom:9px}
+  #week li{height:30px}
+  h1{padding:2px 6px 4px;--icon:34px}
+  .meter{padding-block:4px 5px}
+  .labelRow{grid-template-rows:17px 16px}
+  .studio{gap:4px}
+  .portrait{flex-shrink:0}
+  #board{gap:8px}
+  .scene{height:clamp(112px,calc(100svh - 680px),min(54vw,322px))}
+  #game:not([data-phase=arrange]) .scene{height:clamp(105px,calc(100svh - 722px),min(54vw,322px))}
+  #game[data-phase=bed] .scene{height:clamp(94px,calc(100svh - 745px),min(54vw,322px))}
+  #game[data-phase=bed] .evening{gap:6px}
+  .bedRows{gap:5px}
+  .bedRows .reportRow>span{min-width:0}
+  .paper .page .actionPreview{white-space:normal;line-height:1.15}
+  .textLink .actionLabel,.textLink .actionPreview{padding-inline:3px}
+  :lang(en) .primary{font-size:16px}
+  :lang(en) .primary .actionPreview{font-size:16px}
+  :lang(en) .task .actionPreview{font-size:16px}
+  :lang(en) .reportRow small{font-size:12px}
+  :lang(en) .extraChoice .actionLabel{gap:2px}
+  :lang(en) .extraChoice{min-width:0;flex-basis:28%;font-size:13px}
+  :lang(en) .extraChoice .sprite{flex-shrink:0}
+  :lang(en) .reportRow{font-size:13px}
+  :lang(en) .mathPaper p{line-height:1.25}
+  :lang(en) .number .actionPreview{font-size:11px}
+  @media(max-width:359px){
+    .top h1{font-size:20px;gap:2px;--icon:23px;padding-inline:4px}
+    :lang(en) .top h1{font-size:16px;--icon:19px}
+    .taskName{padding-right:13px}
+    .taskButton{width:14px;height:14px}
+    .paperHead h2{font-size:18px}
+    .keypad{gap:8px}
+    .taskList,.shelf{gap:8px}
+  }
 }
 @media(max-width:920px) and (orientation:portrait) and (max-height:740px){
-  .scene,#game:not([data-phase=arrange]) .scene{height:clamp(110px,21svh,154px)}
+  .scene,#game:not([data-phase=arrange]) .scene{height:clamp(92px,17svh,128px)}
   .task{min-height:56px}
   .slot{min-height:61px}
   .timePlate{top:3px}
 }
 @media(min-width:921px) and (max-height:820px){
-  body{padding-block:10px 16px}
-  .top{margin-bottom:15px}
-  .meter{min-height:74px}
+  body{padding-block:0}
+  #game{width:min(1184px,94vw,calc(92svh * 1.53))}
+  .top{min-height:52px;margin-bottom:6px}
+  #board{--gap:14px}
+  .studio{gap:4px}
+  .speech{min-height:78px;padding-block:7px}
+  .meter{min-height:70px}
+  .paper,.paper[data-mode]:not([data-mode=arrange]){padding:17px 14px 12px;gap:8px}
+  .activity,.summary,.evening,.result,.choiceList{gap:9px}
+  .reportRow,.evening .reportRow{padding:5px 10px}
+  .bedRows{gap:5px}
+  .learned{gap:1px;padding:7px}
+  .goalBox{gap:8px;padding:9px 12px}
+  .extraChoice{min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;scroll-behavior:auto!important;transition:none!important}
   .floatMark{display:none!important}
+}
+</style>
+  <style>
+/* Keep times and costs close to the stickers on both notebook layouts. */
+#game{--copy:16px}
+#game .taskCopy{padding:0;align-items:stretch;gap:2px}
+#game .taskName{padding:0;align-self:start;line-height:1.18}
+#game .task .actionPreview,#game .taskDetail{font-size:var(--copy);line-height:1.18;align-self:stretch}
+#game .task .actionPreview{font-weight:600}
+#game .taskButton{align-self:center}
+#game .lineTitle{gap:4px}
+#game .lineTitle h3{flex-shrink:0}
+#game .lineTitle small{line-height:1.2;white-space:nowrap}
+#game .planReset{display:inline-flex;gap:3px;align-items:center;justify-content:center;--icon:18px;white-space:nowrap;line-height:1.15;min-height:45px;margin-block:0}
+#game .lineTitle:has(.planReset){min-height:45px}
+#game .slot{line-height:1.14}
+#game .primary{letter-spacing:0}
+#game .primary>.arrow{display:none}
+#game .primary .actionPreview{font-size:var(--copy);line-height:1.15;color:#fffadc}
+#game .primary{--icon:23px}
+#game .primary .actionLabel{gap:6px}
+#game .pages,#game .shelf{grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+#game .keypad{grid-template-columns:repeat(5,minmax(0,1fr))}
+#game .page{min-width:0;line-height:1.02;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:center;gap:1px}
+#game .page .actionPreview,#game .supply .actionPreview,#game .noisy .actionPreview,#game .extraChoice .actionPreview,#game .textLink .actionPreview{font:600 14px/1.16 var(--font)}
+#game .number .actionPreview{font:600 13px/1.14 var(--font)}
+#game .number{min-width:0;padding:4px 1px}
+#game .erase{font-size:21px;min-height:46px;display:flex;flex-direction:column;gap:0;line-height:1.1}
+#game .erase .actionPreview{font-size:13px}
+#game .noisy{gap:2px;--icon:25px}
+#game .noisy .actionLabel{gap:8px}
+#game .extraChoice{min-width:0;flex:1 1 43%;gap:2px;--icon:22px}
+#game .extraChoice .actionLabel{line-height:1.12}
+#game .crumb .current{min-width:0;white-space:normal;line-height:1.15}
+#game .crumb span:not(.current){flex:.55}
+#game .textLink{min-height:46px}
+#game .meterInfo{min-width:0}
+#game .slot.taken{padding-top:5px}
+#game .slot.taken .xmark{top:0;right:2px}
+#game .meter .figures em{font-size:var(--copy)}
+#game .notpicked{opacity:1;filter:grayscale(.55)}
+#game .task:disabled{filter:grayscale(.65)}
+#game .picked{box-shadow:inset 0 0 0 2px var(--stroke)}
+#game .labelRow b,#game .metric,#game .lineTitle small,#game .miniLink,#game .slot,#game .taskName,#game .timePlate small,#game #speaker,#game #week li{font-size:var(--copy)}
+#game #hint{font-size:max(var(--copy),1em);line-height:1.3}
+#game .timePlate small{line-height:1.15}
+#game .labelRow{line-height:1.16}
+#game .taskName{font-weight:800}
+#game .task-play{--detail:#7e4917}
+#game .slot.empty{color:#704627}
+#game .reportRow small{color:#465821}
+#game .reportRow.warn small{color:#9d3924}
+#dialog .secondary[data-ga-action]{flex-direction:column;gap:2px}
+#dialog .actionPreview{font-size:16px}
+#dialog .close{min-height:44px;min-width:44px}
+#dialog .choiceList{gap:12px}
+#dialog .dialogShell{padding:18px}
+#dialog .rule{line-height:1.42}
+#dialog .packLink{font-size:16px}
+@media(min-width:921px){
+  #game{width:min(1184px,94vw,calc(100svh * 1.54))}
+  #game .taskCopy{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 7px}
+  #game .task .taskName{font-size:calc(var(--copy) + 1px);white-space:normal}
+  #game .taskDetail{justify-self:start;grid-column:1;grid-row:2}
+  #game .task .actionPreview{grid-column:2;grid-row:1/3;align-self:center;white-space:nowrap;text-align:right}
+  #game .task{padding:6px 10px 7px;gap:8px}
+  #game .lineTitle{min-height:36px}
+  #game .paper[data-mode=arrange]{gap:7px}
+  #game .paper .row .primary.compact{padding:3px 5px 6px}
+  #game .row .erase{min-width:92px}
+  #game .lineTitle:has(.planReset){margin-block:-3px}
+  #game .slot.taken{--icon:23px}
+  #game .taskList{gap:8px}
+  #game .extraChoice{padding:4px;min-height:51px}
+  #game .top h1{padding:4px 9px 5px;--icon:49px}
+  #game .evening .reportRow{padding:5px 8px}
+  #game .speech{flex-shrink:0}
+  #game .activity{min-width:0}
+}
+@media(min-width:921px) and (max-height:820px){
+  #game .paper,#game .paper[data-mode]:not([data-mode=arrange]){padding:14px 13px 12px;gap:8px}
+  #game .paper[data-mode=arrange]{gap:6px}
+  #game .paper .task{padding-block:5px;min-height:53px;--icon:34px}
+  #game .top{margin-bottom:9px}
+  #game .top h1{font-size:34px;--icon:42px;padding:2px 8px 4px}
+  #game .meter{min-height:67px;padding:8px 14px}
+  #game .slot{min-height:78px}
+  #game .activity,#game .evening{gap:8px}
+  #game .page{min-height:50px}
+  #game .supply{min-height:69px;--icon:32px}
+  #game .primary{padding-block:4px 7px;font-size:19px}
+  #game .mathPaper{padding:7px}
+  #game .learned{padding:5px;line-height:1.25}
+  #game .extraText{gap:4px}
+  #game .extraChoice{min-height:48px}
+  #game .evening .reportRow{padding-block:4px}
+  #game .reportRow small{margin-top:1px}
+}
+@media(min-width:921px) and (max-width:1060px){
+  #game .top{gap:6px}
+  #game .top h1{font-size:26px;--icon:34px}
+  #game #week li{width:44px}
+  #game .paper .task{gap:4px;padding-inline:6px;--icon:26px}
+  #game .timePlate{--icon:19px}
+  #game .metric{padding-inline:6px}
+  #game .taskButton{width:21px;height:21px}
+}
+@media(min-width:1600px){
+  #game{--copy:18px;width:min(1360px,94vw,calc(100svh * 1.52))}
+  #game .primary .actionPreview{font-size:18px}
+  #game .taskName{font-size:19px}
+}
+@media(max-width:920px){
+  #game .taskList{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  #game .task{display:flex;gap:5px;--icon:27px;align-items:center;min-width:0;min-height:65px;padding:5px 5px 6px 6px}
+  #game .taskCopy{line-height:1.13;gap:1px}
+  #game .taskName{white-space:normal;align-self:stretch}
+  #game .task .taskName,#game .task .taskDetail,#game .task .actionPreview{font-size:var(--copy);line-height:1.12}
+  #game .task .taskDetail{overflow-wrap:anywhere}
+  #game .task .taskButton{display:none}
+  #game .task.picked .taskButton{display:grid;top:3px;right:auto;left:2px;width:18px;height:18px;border-radius:5px;font-size:16px}
+  #game .primary{padding:4px 6px 7px;min-height:49px}
+  #game .lineTitle{min-height:27px;line-height:1.1;flex-wrap:wrap;--icon:18px}
+  #game .lineTitle:has(.planReset){margin:0}
+  #game .primary .actionLabel{line-height:1.12}
+  #game .supply{padding:3px 1px;gap:2px;min-height:67px;--icon:28px}
+  #game .supply .actionLabel{line-height:1.12}
+  #game .page{padding:3px 1px;min-height:49px}
+  #game .page .actionPreview{white-space:normal}
+  #game .meter .labelRow{grid-template-rows:19px 19px}
+  #game .meter .figures{font-size:17px}
+  #game .meter .figures em{font-size:16px}
+  #game .meter{padding:4px 2px 6px;--icon:19px}
+  #game .meter .labelRow b{letter-spacing:0;white-space:nowrap}
+  #game .extraText{font-size:14px;line-height:1.2}
+  #game .extraChoice{font-size:14px;min-height:49px;flex-basis:43%;padding:4px 2px}
+  #game .extraChoice .actionLabel{gap:2px}
+  #game .extraChoice .actionPreview{font-size:13px}
+  #game .paper .miniLink{line-height:1.15}
+  #game .slot .slotTime{font-size:17px}
+  #game .slot.taken{--icon:20px}
+  #game .slot.taken .slotTime{padding-right:5px}
+  #game .slot.taken .xmark{font-size:16px;right:4px}
+  #game .slot{overflow-wrap:anywhere}
+  #game .speech{padding-block:6px}
+  #game .shelf,#game .pages{gap:9px}
+  #game .paper .textLink{min-height:46px}
+  #game .paper .primary.compact{font-size:16px}
+  #game .paper .row .actionPreview{font-size:14px}
+  #game .paper .row .erase{min-width:84px}
+  #game .paperHead{gap:5px}
+  #game .timePlate b{font-size:17px}
+  #game .timePlate{--icon:17px}
+  #game .timePlate small{padding-left:5px}
+  #game .studio .message{line-height:1.25}
+  #game .goalHeading{gap:4px}
+  #game .meter .badgeStar{left:-3px}
+  #game .resultStars{--icon:35px}
+}
+@media(max-width:920px) and (orientation:portrait){
+  #game .scene{height:clamp(112px,calc(100svh - 694px),min(54vw,322px))}
+  #game:not([data-phase=arrange]) .scene{height:clamp(105px,calc(100svh - 736px),min(54vw,322px))}
+  #game[data-phase=bed] .scene{height:clamp(96px,calc(100svh - 746px),min(54vw,322px))}
+  #game #stage{object-fit:cover;object-position:50% 62%}
+  #game .paper[data-mode=focus] .activity{gap:8px}
+  #game .paper[data-mode=bed] .evening{gap:7px}
+  #game .paper[data-mode=bed] .reportRow{line-height:1.16}
+  #game .paper[data-mode=bed] .extra{gap:9px}
+  #game .paper[data-mode=bed] .extraText{flex-wrap:wrap}
+  #game .paper[data-mode=bed] .nightIntro{line-height:1.2}
+  #game .paper[data-mode=bed] .reportRow small{margin-top:2px}
+}
+@media(max-width:379px) and (orientation:portrait){
+  #game{--copy:15px;width:96vw}
+  #game .task{padding-inline:4px;--icon:22px;gap:3px}
+  #game .task .taskDetail,#game .task .actionPreview{font-size:14px}
+  #game .meter .labelRow b{font-size:14px}
+  #game .lineTitle h3{font-size:15px}
+  #game .lineTitle small,#game .lineTitle .miniLink{font-size:14px}
+  #game .top h1{font-size:21px;--icon:26px;gap:2px;padding-inline:4px}
+  #game:lang(en) .top h1{font-size:16px;--icon:17px;letter-spacing:0}
+  #game .lineTitle .planReset .sprite{display:none}
+  #game .meter>.sprite:first-child{left:4%}
+  #game .slot .slotTime{font-size:15px}
+  #game .slot.taken .xmark{right:1px}
+  #game .slot{font-size:14px}
+  #game .paper .row .erase{min-width:82px}
+  #game .paper .page .actionPreview{font-size:13px}
+  #game .labelRow .figures{font-size:16px}
+  #game .meter .figures em{font-size:15px}
+  #game #week{gap:3px}
+  #game #week li{font-size:14px}
+  #game .timePlate{top:4px}
+}
+@media(max-width:920px) and (orientation:landscape) and (max-height:540px){
+  #game{--copy:15px}
+  #game .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px}
+  #game #week{grid-area:auto;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  #game #week li{min-width:0;font-size:14px}
+  #game #tools{grid-area:auto}
+  #game .top h1{font-size:19px;--icon:25px}
+  #game #board{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #game .task{--icon:22px;padding-inline:4px;gap:3px}
+  #game .paper .lineTitle{flex-wrap:wrap}
+  #game .paper .textLink{min-height:47px}
+  #game .paper .shelf{gap:9px}
+  #game .paper .number{min-height:48px}
+  #game .paper .row>.secondary{min-width:84px}
+  #game .paper .primary.compact{min-width:0}
+  #game .paper .row{gap:9px}
+  #game .paper .activity{gap:10px}
+  #game .paper .extra{gap:9px}
+  #game .paper .kit{gap:4px}
+  #game .paper .kit span{width:46px;height:46px;--icon:30px}
+  #game .paper .kit>.sprite{--icon:44px}
+}
+@media(max-width:740px) and (orientation:landscape) and (max-height:540px){
+  #game .top h1,#game:lang(en) .top h1{font-size:16px;--icon:21px}
+  #game .meter .labelRow b,#game .lineTitle small{font-size:13px}
+  #game .meter>.sprite:first-child{left:2%;--icon:16px}
+  #game .taskList{grid-template-columns:1fr}
+  #game .task{min-height:58px;--icon:32px}
+  #game .lineTitle{--icon:14px}
+  #game .lineTitle .planReset .sprite{display:none}
+  #game .meter .labelRow b{white-space:normal}
+  #game #week li{font-size:12px}
+  #game .paperHead h2{font-size:17px}
+  #game .paperHead .metric{font-size:14px}
+  #game .paper .kit span{width:38px;height:38px}
 }
 </style>
   <meta name="description" content="面向小升初过渡期学生的七日学习习惯模拟。和橘猫松果练习安排任务、整理书包、专注学习、回看错题和规律休息。游戏免费，手机电脑均可离线游玩。">
@@ -1287,6 +1627,9 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
 (() => {
   const kinds = ['work', 'focus', 'note', 'play'];
   const times = ['17:00', '19:00', '20:00', '21:00'];
+  const maxPlanEdits = 12;
+  const maxNoteInputs = 12;
+  const maxTaskMistakes = 3;
   const slots = [0, 1, 2];
   const workHours = [[0], [0,1,2], [2], [1], [0], [0,2], [0,1,2]];
   const milestones = ['sleep', 'plan', 'review', 'focus'];
@@ -1340,12 +1683,13 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
       phase:'arrange', capacity:s.tired ? 2 : 3, queue:[], completed:[],
       topic:lesson.task, hours:lesson.hours, order:lesson.order,
       problem:entry?.problem ?? lesson.problem, reviewing:!!entry,
-      length:10 + 5 * level, needPages:3 + level, pages:lesson.pages,
+      length:10 + 5 * level, needPages:3 + level, focusPressure:level/4, pages:lesson.pages,
       noise:lesson.noise, quiet:false, turned:0, breaks:0, retries:0,
       digits:'', attempts:0, reason:'', supplies:lesson.supplies,
       needed:lesson.needed, packed:[], mispacks:0, added:false,
       late:false, event:'morning', last:'', removals:0, earned:[],
-      actionCount:0, pending:''
+      actionCount:0, pending:'', emptyPromptSeen:false, shortPromptSeen:false,
+      skipPromptSeen:false, peekPromptSeen:false, planEdits:0, noteInputs:0
     });
     if (s.day > 1 && s.tired) s.event = 'tired';
   }
@@ -1353,6 +1697,9 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   function start(s) {
     const choice = s.queue[s.completed.length];
     s.phase=choice;
+    s.skipPromptSeen=false; s.peekPromptSeen=false;
+    s.attempts=0; s.noteInputs=0; s.mispacks=0;
+    s.turned=0; s.breaks=0; s.retries=0; s.quiet=false;
     s.event='start-' + choice;
     if (choice === 'play') {
       s.stickers.push(s.day);
@@ -1406,15 +1753,19 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   }
   function turnPage(s, cell) {
     if (s.pages[cell] !== s.turned) {
-      s.breaks++;
+      s.breaks=Math.min(maxTaskMistakes,(s.breaks||0)+1);
       s.event='lost-place';
+      if (s.breaks>=maxTaskMistakes) {
+        if (s.retries===0) { s.phase='refocus'; s.event='broken'; }
+        else finish(s,false,'needs-help');
+      }
       return;
     }
     s.turned++;
     s.event='page';
     // A notification interrupts an unprotected stretch at the second page.
     if (s.turned === 2 && !s.quiet) {
-      s.breaks++;
+      s.breaks=Math.min(maxTaskMistakes,(s.breaks||0)+1);
       s.event='distracted';
     }
     if (s.turned !== s.needPages) return;
@@ -1431,8 +1782,9 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   function pack(s, index) {
     const item=s.supplies[index];
     if (!s.needed.includes(item)) {
-      s.mispacks++;
+      s.mispacks=Math.min(maxTaskMistakes,(s.mispacks||0)+1);
       s.event='wrong-item';
+      if (s.mispacks>=maxTaskMistakes) finish(s,false,'needs-help');
       return;
     }
     s.packed.push(item);
@@ -1446,13 +1798,18 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   const button = (id,type=id,props={}) => ({id,type,...props});
   const wait = () => button('wait','pass',{idle:true});
   function confirmation(s) {
-    if (s.phase==='arrange' && s.queue.length<s.capacity) return s.queue.length?'short':'empty';
-    if (s.phase==='note') return 'peek';
-    if (s.phase==='work'||s.phase==='focus') return 'pass';
+    if (s.phase==='arrange' && s.queue.length<s.capacity) {
+      if ((s.planEdits||0)>=maxPlanEdits) return '';
+      if (s.queue.length) return s.shortPromptSeen?'':'short';
+      if (!s.emptyPromptSeen) return 'empty';
+    }
+    if (s.phase==='note'&&!s.peekPromptSeen) return 'peek';
+    if ((s.phase==='work'||s.phase==='focus')&&!s.skipPromptSeen) return 'pass';
     return '';
   }
   function actions(s) {
     if (s.pending) return [button('cancel'),wait()];
+    if (s.phase==='arrange' && (s.planEdits||0)>=maxPlanEdits) return [wait()];
     switch (s.phase) {
       case 'arrange': {
         const a=[];
@@ -1461,6 +1818,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
         }
         if (s.queue.length) {
           for (const i of slots.slice(0,s.queue.length)) a.push(button('remove-'+i,'remove',{i}));
+          a.push(button('clear-plan','clear-plan'));
         }
         return [...a,wait()];
       }
@@ -1503,7 +1861,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
     else if(s.phase==='continue') start(s);
     else if(s.phase==='refocus') {
       s.phase='focus';
-      finish(s,true,slot(s)===1?'broken':'different-time');
+      finish(s,false,'skipped');
     } else if(s.phase==='note') {
       finish(s,false,'copied');
     } else finish(s,false,'skipped');
@@ -1511,7 +1869,13 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   function apply(s,a) {
     s.last=a.id;
     s.actionCount++;
-    if (a.id==='cancel') {s.pending='';return;}
+    if (a.id==='cancel') {
+      if (s.pending==='empty') s.emptyPromptSeen=true;
+      if (s.pending==='short') s.shortPromptSeen=true;
+      if (s.pending==='peek') s.peekPromptSeen=true;
+      if (s.pending==='pass') s.skipPromptSeen=true;
+      s.pending='';return;
+    }
     if (a.id==='wait') {
       if (!s.pending && (s.pending=confirmation(s))) return;
       s.pending='';
@@ -1519,15 +1883,28 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
     }
     switch (a.type) {
       case 'schedule':
-        s.queue.push(a.kind); s.event='placed'; break;
+        s.queue.push(a.kind); s.planEdits=(s.planEdits||0)+1; s.event='placed'; break;
       case 'remove':
-        s.queue.splice(a.i,1); s.removals++; s.event='removed'; break;
+        s.queue.splice(a.i,1); s.removals++; s.planEdits=(s.planEdits||0)+1; s.event='removed'; break;
+      case 'clear-plan':
+        s.queue=[]; s.planEdits=(s.planEdits||0)+1; s.event='removed'; break;
       case 'pack':pack(s,a.i);break;
-      case 'write':s.digits+=a.i; s.event='written';break;
-      case 'erase':s.digits=s.digits.slice(0,-1); s.event='written';break;
       case 'check':
+        s.noteInputs=Math.min(maxNoteInputs,(s.noteInputs||0)+1);
         if (Number(s.digits)===solve(s.problem)) markNote(s);
-        else {s.attempts++;s.digits='';s.event='try-again';}
+        else {
+          s.attempts=Math.min(maxTaskMistakes,(s.attempts||0)+1);
+          s.digits='';s.event='try-again';
+          if (s.attempts>=maxTaskMistakes||s.noteInputs>=maxNoteInputs) finish(s,false,'needs-help');
+        }
+        break;
+      case 'write':
+        s.digits+=a.i; s.noteInputs=Math.min(maxNoteInputs,(s.noteInputs||0)+1); s.event='written';
+        if (s.noteInputs>=maxNoteInputs) finish(s,false,'needs-help');
+        break;
+      case 'erase':
+        s.digits=s.digits.slice(0,-1); s.noteInputs=Math.min(maxNoteInputs,(s.noteInputs||0)+1); s.event='written';
+        if (s.noteInputs>=maxNoteInputs) finish(s,false,'needs-help');
         break;
       case 'silence': s.quiet=true; s.event='silenced'; break;
       case 'page':turnPage(s,a.i);break;
@@ -1540,33 +1917,70 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
   }
   const won = s => s.counts.every((v,i)=>v>=s.goals[i]);
   const status = s => s.phase!=='end' ? 'playing' : won(s)?'won':'lost';
-  const tally = s => s.counts.reduce((sum,v,i)=>sum+Math.min(1,v/s.goals[i]),0)/4;
+  const tally = s => s.counts.reduce((sum,v,i)=>sum+Math.min(1,s.goals[i]>0?v/s.goals[i]:1),0)/4;
   const observe=s=>({
-    day:s.day, phase:s.phase, pending:s.pending, capacity:s.capacity, queue:s.queue.slice(), order:s.order.slice(),
+    day:s.day, phase:s.phase, pending:s.pending,
+    emptyPromptSeen:Boolean(s.emptyPromptSeen), shortPromptSeen:Boolean(s.shortPromptSeen),
+    skipPromptSeen:Boolean(s.skipPromptSeen), peekPromptSeen:Boolean(s.peekPromptSeen),
+    planEdits:Math.min(maxPlanEdits,s.planEdits||0), capacity:s.capacity, queue:s.queue.slice(), order:s.order.slice(),
     completed:s.completed.length, hours:s.hours.slice(), counts:s.counts.slice(), goals:s.goals.slice(),
     supplies:s.supplies.slice(), needed:s.needed.slice(), packed:s.packed.slice(),
     expression:exercises[s.problem].slice(0,4).join(' '), digits:s.digits, reviewing:s.reviewing,
-    pages:s.pages.map(n=>n<s.needPages?n+1:0), turned:s.turned, quiet:s.quiet, breaks:s.breaks,
-    late:s.late, length:s.length, stickers:s.stickers.length, notes:s.notes.length
+    attempts:Math.min(maxTaskMistakes,s.attempts||0), noteInputs:Math.min(maxNoteInputs,s.noteInputs||0),
+    mispacks:Math.min(maxTaskMistakes,s.mispacks||0),
+    pages:s.pages.map(n=>n<s.needPages?n+1:0), turned:s.turned, quiet:s.quiet,
+    breaks:Math.min(maxTaskMistakes,s.breaks||0),
+    late:s.late, length:s.length, focusPressure:s.focusPressure, stickers:s.stickers.length, notes:s.notes.length
   });
   function tags(s,a) {
-    if (a.id==='cancel' || (a.id==='wait' && !s.pending && confirmation(s))) return [];
+    // Opening a confirmation prompt does not commit the skip. Label the response
+    // according to the habit decision that the prompt asks the player to make.
+    if (a.id==='cancel') {
+      if (s.pending==='short' || s.pending==='empty') return ['K2:follow'];
+      if (s.pending==='peek') return ['K3:follow'];
+      if (s.pending==='pass') {
+        if (s.phase==='focus') return [slot(s)===1?'K4:follow':'K4:violate'];
+        if (s.phase==='work') return ['K2:follow'];
+      }
+      return [];
+    }
+    if (a.id==='wait' && !s.pending && confirmation(s)) return [];
+    if (a.type==='schedule') {
+      const index=s.queue.length;
+      if (a.kind==='work') return [s.hours.includes(index)?'K2:follow':'K2:violate'];
+      if (a.kind==='focus') return [index===1?'K4:follow':'K4:violate'];
+      if (a.kind==='note') return ['K3:follow'];
+    }
+    if (a.type==='remove') {
+      const kind=s.queue[a.i];
+      if (kind==='work') return [s.hours.includes(a.i)?'K2:violate':'K2:follow'];
+      if (kind==='focus') return [a.i===1?'K4:violate':'K4:follow'];
+      if (kind==='note') return ['K3:violate'];
+    }
+    if (a.type==='pack') return [s.needed.includes(s.supplies[a.i])?'K2:follow':'K2:violate'];
     if (s.phase==='bed') return [s.late||a.type==='overtime'?'K1:violate':'K1:follow'];
     if (s.phase==='arrange' && a.id==='wait') {
       return [scheduled(s) && s.queue.length===s.capacity?'K2:follow':'K2:violate'];
     }
+    if (s.phase==='work' && a.id==='wait') return ['K2:violate'];
+    if (s.phase==='note' && a.type==='write') {
+      return [String(solve(s.problem))[s.digits.length]===String(a.i)?'K3:follow':'K3:violate'];
+    }
+    if (s.phase==='note' && a.id==='erase') return ['K3:follow'];
     if (s.phase==='note' && (a.id==='check'||a.id==='wait')) {
       return [a.id==='check' && Number(s.digits)===solve(s.problem)?'K3:follow':'K3:violate'];
     }
     if (s.phase==='focus' && (a.id==='silence' || a.id==='wait'|| a.type==='page')) {
-      const aligned = slot(s)===1 && (a.id==='silence'||(s.quiet && s.pages[a.i]===s.turned));
+      const aligned = slot(s)===1 && (a.id==='silence'||(a.type==='page' && s.quiet && s.pages[a.i]===s.turned));
       return [aligned?'K4:follow':'K4:violate'];
     }
+    if (s.phase==='refocus' && a.id==='retry-focus') return ['K4:follow'];
+    if (s.phase==='refocus' && a.id==='wait') return ['K4:violate'];
     return [];
   }
 
   window.GAME_RULES = {
-    kinds, times, milestones, goals, exercises, solve, slot, scheduled, onTime, won,
+    kinds, times, milestones, goals, exercises, solve, slot, scheduled, onTime, won, maxPlanEdits, maxTaskMistakes, maxNoteInputs,
     focusFits:s=>s.queue.indexOf('focus')===1, todayPlan,
     init(seed,tools) {
       const s={
@@ -1582,7 +1996,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
     env:{
       observe,
       task({difficulty}){
-        return {goals:[[4,4,1,3],goals,[6,6,3,5]][difficulty-1].slice(), difficulty};
+        return {goals:[[3,0,0,0],[4,4,1,3],[6,6,3,5]][difficulty-1].slice(), difficulty};
       },
       setup(s,{spec}){
         s.goals=spec.goals.slice();
@@ -1610,7 +2024,7 @@ dialog::backdrop{background:#29132680;backdrop-filter:blur(2px)}
 window.STUDY_WORDS = {
   "zh-CN": {
     "title": "松果自习室",
-    "subtitle": "升入初中前，和松果练习排任务、准备书包和按时休息。七天点亮四盏星灯吧！",
+    "subtitle": "先看截止时间，点贴纸排好今晚。周日能点亮四盏星灯吗？",
     "firstHelp": "先做哪一项？",
     "firstCue": "数学作业要在 18:00 前交，先点它排进第一格吧！",
     "nextCue": "数学作业排在 17:00 啦！接着选一项放进 19:00。",
@@ -1638,6 +2052,7 @@ window.STUDY_WORDS = {
     "scene": "夕阳下的木书桌，女孩和橘猫松果在窗边看书。",
     "plan": "今日计划",
     "count": "已排 {n}/{max}",
+    "planBudget": "还能改 {n} 次",
     "tasks": "任务贴纸",
     "timetable": "时间表",
     "begin": "开始学习",
@@ -1645,11 +2060,11 @@ window.STUDY_WORDS = {
     "restDay": "留空休息",
     "free": "空档",
     "blocked": "补觉",
-    "choose": "按先后点选 {n} 项",
+    "choose": "依次选 {n} 项",
     "order": "依次点选，排进时间表",
     "remove": "移除{task}",
-    "weekGoal": "用七天练习小升初适应要用到的学习习惯。",
-    "hello": "今晚有 {n} 个空档。先看截止时间，再给专注、错题和休息留位置。",
+    "weekGoal": "和松果一起，七天点亮四盏习惯星灯。",
+    "hello": "今天有 {n} 个空档。留意截止时间，也给错题和专注留点时间吧。",
     "tired": "昨晚睡晚了，今天少一格。今晚准点睡，明天就能补回来。",
     "placed": "还剩 {n} 格。点已放好的贴纸可以取回，调整顺序。",
     "ready": "计划排好了！按时做完任务、交上作业，就能点亮今天的计划灯。",
@@ -1682,7 +2097,7 @@ window.STUDY_WORDS = {
     "due4": "18:00 前交",
     "due5": "17 或 20 点",
     "due6": "明早检查",
-    "focusTag": "19:00 · {n} 分钟",
+    "focusTag": "19:00 · {n}分",
     "tagNew": "独立订正",
     "tagOld": "隔天重做",
     "tagFun": "得贴画",
@@ -1691,16 +2106,15 @@ window.STUDY_WORDS = {
     "habit2": "错题回看",
     "habit3": "持续专注",
     "habitTitle": "本周习惯",
-    "detail0": "21:00/07:00 是游戏里的示例。现实作息按家庭约定调整，偶尔没做到也没关系。晚睡会让次日少一格。",
-    "detail1": "按截止时间排好作业，再依次完成计划。遇到变化，可以重新安排，不必硬撑。",
-    "detail2": "先独立订正，隔天遮住答案再试一次。说清错因，比只抄正确答案更有用。",
-    "detail3": "先收起干扰，再按顺序找页码。游戏时间是模拟练习，现实中从 10 分钟开始也可以。",
+    "detail0": "每天 21:00 熄灯，早上 07:00 起床。要是晚睡，第二天会少一个空档。",
+    "detail1": "把作业排进能按时交的时段，再按顺序完成排满的计划，获得一枚计划印章。",
+    "detail2": "先独立改对，隔天再把这道题做对一次。回看成功才会点亮一格。",
+    "detail3": "每天 19:00 专注阅读，先收起干扰，再依次找页码。每次顺利完成，多练 5 分钟。",
     "diary": "成长手账",
     "clues": "点一个习惯查看规则",
     "helpTitle": "七天，四盏星灯",
-    "familyPack": "家长版 · 小升初四周习惯练习包 ¥9.9",
-    "intro": "把升入初中常用的学习习惯放进一周里模拟练习。点选贴纸安排今晚，周日看看哪些方法适合自己。",
-    "tip": "点小猫听提示，点书桌上的本子回看记录。游戏时钟只是模拟，现实作息按家庭和学校安排调整。",
+    "intro": "点选贴纸安排今晚，按顺序完成。周日睡前，四项习惯都达标就能看见流星雨。",
+    "tip": "点小猫听提示，点书桌上的本子回看记录。游戏里的一天只需要几十秒。",
     "go": "知道啦",
     "dayEnd": "准备睡觉",
     "extraTitle": "再做一项",
@@ -1727,7 +2141,7 @@ window.STUDY_WORDS = {
     "packList": "放进书包",
     "packHover": "点选下方用品，放进书包。",
     "pickRight": "还差 {n} 件。看清书包旁的小清单。",
-    "badItem": "这件用不上，看看清单上的图案再试。",
+    "badItem": "清单里没有这件。再对照一下图案，还有 {n} 次机会。",
     "inBag": "已装好",
     "math": "数学本",
     "paper": "练习册",
@@ -1741,6 +2155,7 @@ window.STUDY_WORDS = {
     "filed": "错因已记好，隔天重做",
     "reviewed": "独立重做成功",
     "copied": "看了解答，留待练习",
+    "needs-help": "先记下卡住的地方，找老师或家长一起看。",
     "focused": "专注 {n} 分钟",
     "different-time": "读完了，错过固定时段",
     "broken": "读完了，中途有打断",
@@ -1791,7 +2206,7 @@ window.STUDY_WORDS = {
     "nextDay": "下次回看",
     "savedNote": "已收进错题本",
     "reviewDue": "待回看",
-    "reviewDone": "已掌握",
+    "reviewDone": "已独立重做",
     "notes": "错题本",
     "stickers": "贴画册",
     "weekly": "每日记录",
@@ -1865,11 +2280,45 @@ window.STUDY_WORDS = {
     "erasePlan": "点时间表中的任务可以取回",
     "pausedHint": "按 Esc 也能继续",
     "shortPlan": "还没排满。提前开始会留下空档，今天拿不到计划印章。",
-    "skipInfo": "跳过后将进入下一个时段，今天拿不到计划印章。"
+    "skipInfo": "跳过后将进入下一个时段，今天拿不到计划印章。",
+    "familyPack": "家长版 · 小升初四周习惯练习包 ¥9.9",
+    "previewAdd": "占 1 格",
+    "previewRemove": "移出 1 项",
+    "previewClearPlan": "清空 {n} 项",
+    "previewDigit": "第 {place} 位",
+    "previewErase": "删除 1 位",
+    "previewSilence": "避免第 2 页被打断",
+    "previewPage": "还剩 {n} 页",
+    "previewRetryFocus": "从第 1 页开始",
+    "previewCancel": "继续做这 1 项",
+    "previewCancelPlan": "保留当前计划，再选 1 项",
+    "previewCancelPeek": "再试 1 次",
+    "previewOvertime": "明天仅 2 格",
+    "previewConfirmPeek": "用掉 1 次练习",
+    "previewConfirmSkip": "跳过 1 项，不得章",
+    "previewConfirmPlan": "空档休息，今天少 1 枚计划章",
+    "previewBegin": "依次完成 {n} 项",
+    "previewSkipWork": "跳过会少 1 枚计划章",
+    "previewOpenPeek": "看解法会用掉 1 次练习",
+    "previewOpenFocusSkip": "跳过会少 1 次专注练习",
+    "previewFinishFocus": "结束这 1 次阅读",
+    "previewNextTask": "完成这 1 个时段",
+    "previewSleep": "明天有 3 格",
+    "previewSleepLate": "明天只有 2 格",
+    "previewSleepLast": "获得 1 枚作息章，查看周总结",
+    "planLocked": "今天的调整次数用完了，按现在的顺序试试吧。",
+    "restLocked": "今天没排任务，调整次数用完了。先休息，明天再试。",
+    "lockedLabel": "已定好",
+    "slotsTaken": "已排满",
+    "noteTurns": "还能试 {n} 次 · 剩 {keys} 次按键",
+    "previewPack": "还差 {n} 件",
+    "previewCheck": "核对 2 位数",
+    "previewLastExtra": "晚睡 1 小时",
+    "previewLateLast": "晚睡 1 小时，查看周总结"
   },
   "en": {
     "title": "Pinecone Study",
-    "subtitle": "Tap tasks in order. What's due first? Light all four stars by Sunday night!",
+    "subtitle": "Pick tasks in order. What’s due first? Light all four stars by Sunday!",
     "firstHelp": "What comes first?",
     "firstCue": "Math is due by 18:00. Tap it to fill the first slot.",
     "nextCue": "Math is set for 17:00! Pick a task for 19:00.",
@@ -1897,6 +2346,7 @@ window.STUDY_WORDS = {
     "scene": "A student and a ginger cat study by a window at sunset.",
     "plan": "Today's plan",
     "count": "{n}/{max} slots",
+    "planBudget": "{n} edits left",
     "tasks": "Tasks",
     "timetable": "Schedule",
     "begin": "Start studying",
@@ -1904,7 +2354,7 @@ window.STUDY_WORDS = {
     "restDay": "Rest instead",
     "free": "Open",
     "blocked": "Rest",
-    "choose": "Pick {n} in order",
+    "choose": "Pick {n} tasks",
     "order": "Tap in order",
     "remove": "Remove {task}",
     "weekGoal": "Light four habit stars in a week with Pinecone.",
@@ -1917,31 +2367,31 @@ window.STUDY_WORDS = {
     "offTime": "Only the 19:00 focus slot grows your streak. What matters most tonight?",
     "pickMore": "Pick {n} more to begin.",
     "full": "All slots are full. Tap a chosen sticker to undo it.",
-    "work0": "Math homework",
+    "work0": "Math",
     "work1": "Read aloud",
     "work2": "Team report",
     "work3": "Science log",
-    "work4": "English practice",
+    "work4": "English",
     "work5": "Class poster",
     "work6": "Read ahead",
-    "play0": "Sketch a picture",
+    "play0": "Sketch",
     "play1": "Read for fun",
     "play2": "Play ball",
     "play3": "Play a song",
-    "play4": "Make a bookmark",
-    "play5": "Play with the cat",
-    "play6": "Draw a journal",
-    "focus": "Focus reading",
+    "play4": "Bookmark",
+    "play5": "Cat time",
+    "play6": "Draw a diary",
+    "focus": "Focus",
     "note": "Fix a mistake",
-    "review": "Try it again",
+    "review": "Try again",
     "due0": "Due by 18:00",
     "due1": "Due tomorrow",
     "due2": "Meet at 20:00",
-    "due3": "Observe at 19:00",
+    "due3": "At 19:00",
     "due4": "Due by 18:00",
-    "due5": "17:00 or 20:00",
+    "due5": "17 or 20 h",
     "due6": "Due tomorrow",
-    "focusTag": "19:00 · {n} min",
+    "focusTag": "19:00 · {n}m",
     "tagNew": "Correct it",
     "tagOld": "Review due",
     "tagFun": "Get a sticker",
@@ -1957,7 +2407,6 @@ window.STUDY_WORDS = {
     "diary": "My journal",
     "clues": "Tap a habit for its rule",
     "helpTitle": "Seven days, four stars",
-    "familyPack": "Family guide · Four-week habits pack ¥9.9",
     "intro": "Pick tasks in order. Fill all four habit bars by Sunday night to see a meteor shower.",
     "tip": "Tap the cat for a tip or the open book for your notes. A day takes under a minute.",
     "go": "Got it",
@@ -1986,7 +2435,7 @@ window.STUDY_WORDS = {
     "packList": "Pack these",
     "packHover": "Tap the supplies to pack your bag.",
     "pickRight": "{n} left. Check your list.",
-    "badItem": "Not on the list. Match the pictures.",
+    "badItem": "Match the pictures on the list. You have {n} more tries.",
     "inBag": "Packed",
     "math": "Math book",
     "paper": "Workbook",
@@ -2000,6 +2449,7 @@ window.STUDY_WORDS = {
     "filed": "Mistake filed. Review tomorrow.",
     "reviewed": "Review complete",
     "copied": "Solution seen. Try another day.",
+    "needs-help": "Mark the tricky part and ask a teacher or parent for help.",
     "focused": "Focused for {n} min",
     "different-time": "Finished outside the focus slot",
     "broken": "Read with interruptions",
@@ -2124,7 +2574,41 @@ window.STUDY_WORDS = {
     "erasePlan": "Tap a slot to undo",
     "pausedHint": "Esc to continue",
     "shortPlan": "Some slots are open. Starting now means no plan stamp today.",
-    "skipInfo": "Skipping moves time ahead and costs today's plan stamp."
+    "skipInfo": "Skipping moves time ahead and costs today's plan stamp.",
+    "familyPack": "Family guide · Four-week habits pack ¥9.9",
+    "previewAdd": "Uses 1 slot",
+    "previewRemove": "Undo 1",
+    "previewClearPlan": "Clear {n}",
+    "previewDigit": "Digit {place}",
+    "previewErase": "Delete 1 digit",
+    "previewSilence": "Read page 2 in peace",
+    "previewPage": "{n} left",
+    "previewRetryFocus": "Start at page 1",
+    "previewCancel": "Keep this 1 task",
+    "previewCancelPlan": "Keep your plan and pick 1 task",
+    "previewCancelPeek": "Take 1 more try",
+    "previewOvertime": "2 slots tomorrow",
+    "previewConfirmPeek": "Use 1 practice turn",
+    "previewConfirmSkip": "Skip 1 task and miss the stamp",
+    "previewConfirmPlan": "Rest and miss 1 plan stamp",
+    "previewBegin": "Follow the plan · {n} tasks",
+    "previewSkipWork": "Skip and miss 1 plan stamp",
+    "previewOpenPeek": "Uses 1 practice turn",
+    "previewOpenFocusSkip": "Skip 1 focus session",
+    "previewFinishFocus": "End 1 reading session",
+    "previewNextTask": "Move ahead 1 slot",
+    "previewSleep": "3 slots tomorrow",
+    "previewSleepLate": "2 slots tomorrow",
+    "previewSleepLast": "1 sleep stamp and your weekly recap",
+    "planLocked": "No edits left. Try today’s plan as it is.",
+    "restLocked": "No tasks or edits left. Rest and try again tomorrow.",
+    "lockedLabel": "Set",
+    "slotsTaken": "Full",
+    "noteTurns": "{n} tries · {keys} taps left",
+    "previewPack": "{n} to pack",
+    "previewCheck": "Check 2 digits",
+    "previewLastExtra": "1 hour later",
+    "previewLateLast": "1 hour later · Weekly recap"
   }
 };
 
@@ -2189,7 +2673,7 @@ window.STUDY_WORDS = {
       g.drawImage(night,0,0);
       g.globalAlpha=1;
     }
-    const time=late?(s.late?22:21):s.phase==='arrange'?17:[17,19,20,21][s.completed.length];
+    const time=late?(s.late&&(s.phase==='bed'||done)?22:21):s.phase==='arrange'?17:[17,19,20,21][s.completed.length];
     hand(245,35,7,time*Math.PI/6,'#552833');
     hand(245,35,10,0,'#69323b');
     g.fillStyle='#e9783d'; g.fillRect(245,35,2,2);
@@ -2481,8 +2965,42 @@ window.STUDY_WORDS = {
     $('stage').setAttribute('aria-label',t('scene'));
     $('habits').setAttribute('aria-label',t('habitTitle'));
   }
-  const act=(id,content,cls='',attrs='')=>
-    '<button type="button" data-ga-action="'+id+'" class="'+cls+'" '+attrs+'>'+content+'</button>';
+  function actionPreview(id){
+    const s=kernel.S;
+    if(/^add-(work|focus|note|play)$/.test(id))return t('previewAdd');
+    if(/^remove-\d+$/.test(id))return t('previewRemove');
+    if(/^pack-\d+$/.test(id))return t('previewPack',{n:s.needed.length-s.packed.length});
+    if(/^key-\d$/.test(id))return t('previewDigit',{n:id.slice(4),place:s.digits.length+1});
+    if(id==='erase')return t('previewErase');
+    if(id==='check')return t('previewCheck');
+    if(id==='silence')return t('previewSilence',{item:t('item'+s.noise)});
+    if(/^page-\d+$/.test(id))return t('previewPage',{n:s.needPages-s.turned});
+    if(id==='retry-focus')return t('previewRetryFocus');
+    if(id==='clear-plan')return t('previewClearPlan',{n:s.queue.length});
+    if(id==='cancel')return t(s.pending==='short'||s.pending==='empty'?'previewCancelPlan':s.pending==='peek'?'previewCancelPeek':'previewCancel');
+    if(/^extra-(work|focus|note|play)$/.test(id))return t(s.day===7?'previewLastExtra':'previewOvertime');
+    if(id==='wait'){
+      if(s.phase==='arrange'&&(s.planEdits||0)>=rules.maxPlanEdits)
+        return s.queue.length?t('previewBegin',{n:s.queue.length}):t('dayOff');
+      if(s.pending==='peek')return t('previewConfirmPeek');
+      if(s.pending==='pass')return t('previewConfirmSkip');
+      if(s.pending==='short'||s.pending==='empty')return t('previewConfirmPlan');
+      if(s.phase==='arrange')return t(s.queue.length===s.capacity?'previewBegin':'previewConfirmPlan',{n:s.queue.length});
+      if(s.phase==='work')return t('previewSkipWork');
+      if(s.phase==='note')return t('previewOpenPeek');
+      if(s.phase==='focus')return t('previewOpenFocusSkip');
+      if(s.phase==='refocus')return t('previewFinishFocus');
+      if(s.phase==='continue')return t('previewNextTask');
+      if(s.phase==='bed')return t(s.day===7?(s.late?'previewLateLast':'previewSleepLast'):s.late?'previewSleepLate':'previewSleep');
+    }
+    return '';
+  }
+  const act=(id,content,cls='',attrs='',hasInlinePreview=false)=>{
+    const preview=hasInlinePreview?'':actionPreview(id);
+    const label=preview?'<span class="actionLabel">'+content+'</span>':content;
+    const extra=preview?'<span class="actionPreview" data-ga-preview>'+preview+'</span>':'';
+    return '<button type="button" data-ga-action="'+id+'" class="'+cls+'" '+attrs+'>'+label+extra+'</button>';
+  };
   const ui=(id,content,cls='',attrs='')=>
     '<button type="button" data-ui="'+id+'" class="'+cls+'" '+attrs+'>'+content+'</button>';
   const head=(icon,txt,meta='')=>'<div class="paperHead">'+chip(icon)+'<h2>'+txt+'</h2>'+meta+'</div>';
@@ -2491,10 +3009,12 @@ window.STUDY_WORDS = {
   const name=(s,k)=>k==='work'?t('work'+s.topic):k==='play'?t('play'+(s.day-1)):k==='note'&&s.reviewing?t('review'):t(k);
   const icon=(s,k)=>k==='work'?subjects[s.topic]:k==='play'?hobbies[s.day-1]:k==='focus'?'book':'note';
   const detail=(s,k)=>k==='work'?t('due'+s.topic):k==='focus'?t('focusTag',{n:s.length}):k==='play'?t('tagFun'):t(s.reviewing?'tagOld':'tagNew');
-  const dt=(s)=>s.phase==='bed'||s.phase==='end'||s.late?(s.late?'22:00':'21:00'):rules.times[s.completed.length];
+  const dt=(s)=>s.phase==='bed'||s.phase==='end'?(s.late?'22:00':'21:00'):rules.times[rules.slot(s)];
   function statusHint(s){
     const ev=s.event;
+    if(ev==='needs-help')return t('needs-help');
     if(s.phase==='arrange'){
+      if((s.planEdits||0)>=rules.maxPlanEdits)return t(s.queue.length?'planLocked':'restLocked');
       if(!s.turn&&guided)return t('firstCue');
       if(!s.queue.length)return t(s.tired?'tired':s.day===1?'subtitle':'hello',{n:s.capacity});
       if(s.day===1 && s.queue.length===1 && s.queue[0]==='work')return t('nextCue');
@@ -2509,7 +3029,7 @@ window.STUDY_WORDS = {
       return t(s.reviewing?'reviewTry':'firstTry');
     }
     if(s.phase==='work'){
-      if(ev==='wrong-item')return t('badItem');
+      if(ev==='wrong-item')return t('badItem',{n:rules.maxTaskMistakes-s.mispacks});
       return s.packed.length?t('pickRight',{n:s.needed.length-s.packed.length}):t('workHelp');
     }
     if(s.phase==='focus'){
@@ -2551,16 +3071,21 @@ window.STUDY_WORDS = {
   }
 
   function arrangement(s){
+    const edits=Math.min(rules.maxPlanEdits,s.planEdits||0);
+    const canEdit=edits<rules.maxPlanEdits;
+    const editMeta='<small>'+t('planBudget',{n:rules.maxPlanEdits-edits})+'</small>';
     const tasks=s.order.map(k=>{
       const position=s.queue.indexOf(k);
       const selected=position>=0;
       const full=s.queue.length===s.capacity;
-      const contents=chip(icon(s,k))+'<span class="taskName">'+name(s,k)+'</span><small>'+detail(s,k)+'</small><b class="taskButton">'+(selected?position+1:'<span class="plus"></span>')+'</b>';
+      const taskName=name(s,k);
+      const preview=!canEdit?t('lockedLabel'):!selected&&full?t('slotsTaken'):actionPreview(selected?'remove-'+position:'add-'+k);
+      const contents=chip(icon(s,k))+'<span class="taskCopy"><span class="taskName">'+taskName+'</span><small class="taskDetail">'+detail(s,k)+'</small><small class="actionPreview" data-ga-preview>'+preview+'</small></span><b class="taskButton" aria-hidden="true">'+(selected?position+1:'<span class="plus"></span>')+'</b>';
       const cue=s.day===1&&!s.queue.length&&k==='work'?' data-ga-prompt="add-work"':'';
-      const attrs='aria-label="'+(selected?t('remove',{task:name(s,k)}):t('addTask',{task:name(s,k)}))+' '+detail(s,k)+'"'+cue;
+      const attrs='aria-label="'+taskName+' · '+detail(s,k)+' · '+preview+'" aria-pressed="'+selected+'"'+cue+(canEdit?'':' disabled');
       const cls='task task-'+k+(selected?' picked':'');
       if(!selected&&full)return ui('full',contents,cls+' notpicked',attrs);
-      return act(selected?'remove-'+position:'add-'+k,contents,cls,attrs);
+      return act(selected?'remove-'+position:'add-'+k,contents,cls,attrs,true);
     }).join('');
     const track=rules.times.slice(0,3).map((time,i)=>{
       const k=s.queue[i], blocked=i>=s.capacity;
@@ -2568,15 +3093,16 @@ window.STUDY_WORDS = {
         (blocked?chip('rest')+t('blocked'):k?chip(icon(s,k))+'<span>'+name(s,k)+'</span>':'<i class="slotBlank"></i>');
       if(blocked||!k)return '<div class="slot '+(blocked?'locked':'empty')+'">'+content+'</div>';
       const miss=(k==='work'&&!rules.scheduled(s))||(k==='focus'&&i!==1);
-      return ui('removeSlot-'+i,content+'<span class="xmark">×</span>','slot taken'+(miss?' miss':''),'data-ga-confirmed="add-'+k+'" aria-label="'+time+' '+t('remove',{task:name(s,k)})+'"');
+      return ui('removeSlot-'+i,content+'<span class="xmark">×</span>','slot taken'+(miss?' miss':''),'data-ga-confirmed="add-'+k+'" aria-label="'+time+' '+t('remove',{task:name(s,k)})+'"'+(canEdit?'':' disabled'));
     }).join('');
     const header=head('pencil',t('plan'),metric(t('count',{n:s.queue.length,max:s.capacity})));
+    const chooseHint=s.queue.length||!canEdit?'':'<small>'+t('choose',{n:s.capacity})+'</small>';
+    const clearButton=s.queue.length&&canEdit?act('clear-plan',chip('pencil')+'<span data-ga-preview>'+actionPreview('clear-plan')+'</span>','miniLink planReset','data-ui="clear"',true):'';
     return header+'<div class="taskList">'+tasks+'</div>'+
-      '<div class="lineTitle">'+chip('time')+'<h3>'+t('timetable')+'</h3>'+
-      (s.queue.length?ui('clear',t('clear'),'miniLink'):'<small>'+t('choose',{n:s.capacity})+'</small>')+'</div>'+
+      '<div class="lineTitle">'+chip('time')+'<h3>'+t('timetable')+'</h3>'+chooseHint+clearButton+editMeta+'</div>'+ 
       '<div class="schedule">'+track+'</div>'+
       (flow(s)==='ready'?ui('firstHelp',t('firstHelp')+arrow,'primary','data-ga-ui="start"'):
-        act('wait',t('begin')+arrow,'primary','data-main="true"'));
+        act('wait',(s.queue.length?t('begin'):t('dayOff'))+arrow,'primary','data-main="true"'));
   }
 
   function phaseTitle(s,iconId,txt) {
@@ -2595,7 +3121,7 @@ window.STUDY_WORDS = {
     }).join('');
     return phaseTitle(s,'bag',t('workTitle'))+
       '<div class="activity"><h3>'+name(s,'work')+' · '+detail(s,'work')+'</h3><div class="kit">'+chip('bag')+
-      s.needed.map(k=>'<span class="'+(s.packed.includes(k)?'packed':'')+'">'+chip(k)+'</span>').join('')+'</div>'+
+      s.needed.map(k=>'<span role="img" aria-label="'+t(k==='note'?'noteIcon':k)+(s.packed.includes(k)?' '+t('inBag'):'')+'" class="'+(s.packed.includes(k)?'packed':'')+'">'+chip(k)+'</span>').join('')+'</div>'+
       '<p class="instruction">'+t('chooseItem')+'</p><div class="shelf">'+supplies+'</div></div>'+skip();
   }
   function note(s) {
@@ -2604,12 +3130,12 @@ window.STUDY_WORDS = {
     const keys=[1,2,3,4,5,6,7,8,9,0].map(n=>s.digits.length<2?
       act('key-'+n,n,'number'):'<span class="number inactive">'+n+'</span>').join('');
     const cta=s.digits.length===2?act('check',t(s.reviewing?'recheck':'solve'),'primary compact'):'<button class="primary compact" disabled>'+t(s.reviewing?'recheck':'solve')+'</button>';
-    const explain=s.attempts?t(reason+'Tip'):t(s.reviewing?'reviewTry':'firstTry');
+    const explain=t('noteTurns',{n:rules.maxTaskMistakes-s.attempts,keys:rules.maxNoteInputs-s.noteInputs});
     return phaseTitle(s,'note',name(s,'note'))+
       '<div class="activity"><div class="mathPaper"><p>'+t(s.reviewing?'reviewOrigin':'wrong',{n:s.notes.find(n=>n.problem===s.problem)?.created})+
       (s.reviewing?'':'　'+left+' '+op+' '+right+' = <del>'+wrong+'</del>')+'</p>'+
       '<div class="equation">'+left+' '+op+' '+right+' = <b>'+display+'</b></div></div>'+
-      '<p class="instruction '+(s.attempts?'warnText':'')+'">'+explain+'</p>'+
+      '<p class="instruction '+(s.attempts||s.noteInputs>=8?'warnText':'')+'">'+explain+'</p>'+
       '<div class="keypad">'+keys+'</div>'+
       '<div class="row">'+(s.digits?act('erase','⌫','secondary erase','aria-label="'+t('delete')+'"'):'<button class="secondary erase" disabled aria-label="'+t('delete')+'">⌫</button>')+
       cta+'</div></div>'+act('wait',t('peek'),'textLink');
@@ -2665,7 +3191,7 @@ window.STUDY_WORDS = {
     const reason=rules.won(s)?t('winLine'):t('lossLine',{habit:t('habit'+w),n:s.goals[w]-s.counts[w]});
     return head('star',t(rules.won(s)?'win':'reflect'))+
       '<div class="result"><div class="resultStars">'+s.goals.map((goal,i)=>chip('star',s.counts[i]<goal?'darkStar':'')).join('')+'</div>'+
-      '<b>'+t('score',{n})+'</b><p data-ga-cause>'+reason+'</p>'+
+      '<b>'+t('score',{n})+'</b><p data-ga-cause="'+(rules.won(s)?'celebrate':'reflect')+'">'+reason+'</p>'+
       '<div class="goalBox"><div class="goalHeading">'+chip(icons[goalIndex])+'<strong>'+t('target')+'</strong>'+ui('swap',t('swap'),'miniLink')+'</div>'+
       '<p>'+t('goal'+goalIndex)+'</p>'+ui('card',t('take'),'saveCard')+'</div></div>'+
       ui('again',t('again')+arrow,'primary','data-ga-ui="restart"')+ui('diary',t('record'),'textLink');
@@ -2799,7 +3325,7 @@ window.STUDY_WORDS = {
       const s=kernel.S;
       let note='paper';
       if(a.type==='schedule')note='place';
-      if(a.type==='remove'||a.id==='erase')note='undo';
+      if(a.type==='remove'||a.id==='clear-plan'||a.id==='erase')note='undo';
       if(a.type==='write')note='key';
       if(a.id==='silence')note='hush';
       if(s.event==='page')note='page';
@@ -2807,6 +3333,7 @@ window.STUDY_WORDS = {
       if(['submitted','filed','reviewed','played','packed'].includes(s.event))note='stamp';
       if(s.event==='focused')note='star';
       if(['try-again','wrong-item','missed','lost-place','distracted','copied','broken','skipped','tired'].includes(s.event))note='miss';
+      if(s.event==='needs-help')note='miss';
       if(s.phase==='end')note=rules.won(s)?'win':'reflect';
       play(note,note==='page'?1+(s.turned-1)*.08:1);
       if(note==='miss') {
@@ -2854,7 +3381,7 @@ window.STUDY_WORDS = {
       $('hint').textContent=t('pet'+(petCount++%4));return;
     }
     if(key==='clear'){
-      while(s.queue.length) doAction('remove-'+(s.queue.length-1));
+      doAction('clear-plan');
       return;
     }
     if(key.startsWith('removeSlot-')){doAction('remove-'+key.split('-')[1]);return;}
@@ -2898,6 +3425,15 @@ window.STUDY_WORDS = {
       if(e.key==='Tab')document.body.classList.add('keys');
       if(e.repeat||e.metaKey||e.altKey||e.ctrlKey)return;
       if(dialog.open){
+        if(e.key==='Tab'){
+          const items=[...dialog.querySelectorAll('button:enabled, a[href]')].filter(el=>el.getClientRects().length);
+          const first=items[0], last=items.at(-1);
+          if(first && ((e.shiftKey&&document.activeElement===first)||(!e.shiftKey&&document.activeElement===last)||!dialog.contains(document.activeElement))){
+            e.preventDefault();
+            (e.shiftKey?last:first).focus();
+          }
+          return;
+        }
         if(lastMenu==='pause' && e.key.toLowerCase()==='r'){e.preventDefault();handleUi('reset');}
         return;
       }
@@ -2908,6 +3444,7 @@ window.STUDY_WORDS = {
       const s=kernel.S;
       const digit=/^[0-9]$/.test(e.key);
       if(s.phase==='note'){
+        if(e.key==='Enter' && e.target.closest('button'))return;
         if(digit)doAction('key-'+e.key);
         else if(e.key==='Backspace'){e.preventDefault();doAction('erase');}
         else if(e.key==='Enter'&&s.digits.length===2){e.preventDefault();doAction('check');}

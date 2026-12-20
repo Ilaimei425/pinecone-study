@@ -1,5 +1,5 @@
 const prefix = 'pinecone-study-web-';
-const cacheName = prefix + '52b9c99b8e3d';
+const cacheName = prefix + '0ad6b4720260';
 const root = self.registration.scope;
 const shell = ['', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'].map(p => new URL(p,root).href);
 self.addEventListener('install', event => event.waitUntil((async () => {
